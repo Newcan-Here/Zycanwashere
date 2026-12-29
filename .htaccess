@@ -1,0 +1,7 @@
+RewriteEngine On
+DirectoryIndex index.php
+RewriteRule ^index\.html$ index.php [R=302,L]
+
+<Files "config.php">
+    Require all denied
+</Files>

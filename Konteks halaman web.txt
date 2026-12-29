@@ -1,0 +1,17 @@
+Konteks Halaman Web
+===================
+
+Website: Kalkulator Pembiayaan Syariah | Saruma Sejahtera
+
+Halaman utama:
+http://127.0.0.1:8000/index.html
+
+Halaman lain yang dibagikan:
+http://127.0.0.1:8000/index.html?save-as-test
+
+Kedua alamat membuka aplikasi lokal yang sama. Parameter `save-as-test` hanya penanda uji browser, bukan halaman atau data terpisah.
+
+Untuk membuka kembali, jalankan server PHP dari folder proyek:
+php -S 127.0.0.1:8000
+
+Lalu buka halaman utama di browser. Data pribadi dari formulir yang tampil tidak disalin ke catatan ini.

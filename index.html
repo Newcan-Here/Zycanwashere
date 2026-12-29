@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17451f">
+    <meta name="description" content="Kalkulator margin efektif dan estimasi CKPN pembiayaan BPRS.">
+    <title>Kalkulator CKPN Pembiayaan Syariah | Saruma Sejahtera</title>
+    <link rel="stylesheet" href="styles.css?v=9">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Saruma Sejahtera - Beranda">
+        <img src="public/assets/saruma-logo.png" alt="Saruma Sejahtera, PT Bank Perekonomian Rakyat Syariah">
+      </a>
+      <div class="topbar-meta">
+        <div class="topbar-tools">
+          <span class="secure-mark"><span class="status-dot"></span> ALAT BANTU INTERNAL</span>
+          <!-- AUTH_MENU -->
+        </div>
+        <span class="topbar-caption">Pembiayaan syariah · BPRS</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SOLUSI AKUNTANSI PEMBIAYAAN</div>
+          <h1>Hitung dengan jelas.<br><span>Kelola dengan yakin.</span></h1>
+          <p>Perangkat bantu untuk menyusun jadwal margin efektif dan membuat estimasi CKPN pembiayaan secara ringkas.</p>
+        </div>
+        <div class="intro-card" aria-label="Informasi standar">
+          <div class="intro-card-icon">✳</div>
+          <div>
+            <span class="intro-card-label">RUJUKAN KERJA</span>
+            <strong>PSAK Syariah 413 &amp; 414</strong>
+            <span class="intro-card-sub">Validasi penerapan sesuai kebijakan BPRS</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p><strong>Penting:</strong> Hasil kalkulator merupakan estimasi awal, bukan penetapan akuntansi atau nasihat profesional. Model CKPN sederhana ini tidak menggantikan pengukuran arus kas ekspektasian, data historis/forward-looking, agunan, dan ketentuan dalam naskah PSAK serta kebijakan BPRS yang berlaku. Tinjau hasil bersama fungsi akuntansi dan auditor.</p>
+      </section>
+
+      <section class="workbench">
+        <div class="tabbar" role="tablist" aria-label="Menu pembiayaan">
+          <button class="tab-button active" id="margin-tab" role="tab" aria-selected="true" aria-controls="margin-panel" data-panel="margin-panel">
+            <span class="tab-icon">%</span>
+            <span><strong>Margin Efektif</strong><small>Jadwal pengakuan per periode</small></span>
+          </button>
+          <button class="tab-button" id="ckpn-tab" role="tab" aria-selected="false" aria-controls="ckpn-panel" data-panel="ckpn-panel" tabindex="-1">
+            <span class="tab-icon">◈</span>
+            <span><strong>Estimasi CKPN</strong><small>Estimasi kerugian kredit ekspektasian</small></span>
+          </button>
+          <button class="tab-button" id="financing-list-tab" role="tab" aria-selected="false" aria-controls="financing-list-panel" data-panel="financing-list-panel" tabindex="-1">
+            <span class="tab-icon">▤</span>
+            <span><strong>Brosur</strong><small>Simulasi angsuran Rp10 juta–Rp500 juta</small></span>
+          </button>
+          <button class="tab-button" id="micro-tab" role="tab" aria-selected="false" aria-controls="micro-panel" data-panel="micro-panel" tabindex="-1">
+            <span class="tab-icon">▤</span>
+            <span><strong>Pembiayaan Mikro</strong><small>Formulir aplikasi pembiayaan</small></span>
+          </button>
+          <button class="tab-button" id="consumer-tab" role="tab" aria-selected="false" aria-controls="consumer-panel" data-panel="consumer-panel" tabindex="-1">
+            <span class="tab-icon">⌂</span>
+            <span><strong>Pembiayaan Konsumtif</strong><small>Formulir permohonan pembiayaan</small></span>
+          </button>
+        </div>
+
+        <section class="calculator-panel" id="margin-panel" role="tabpanel" aria-labelledby="margin-tab">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">01 / PENGAKUAN PENDAPATAN</span>
+              <h2>Kalkulator margin efektif</h2>
+              <p>Masukkan plafon, margin efektif per tahun, tenor, dan tanggal mulai; total harga jual dihitung otomatis.</p>
+            </div>
+            <span class="method-pill"><span></span> Pokok tetap · margin menurun</span>
+          </div>
+          <div class="calculator-grid">
+            <form id="margin-form" class="input-card">
+              <div class="card-title-row">
+                <h3>Data pembiayaan</h3>
+                <span class="required-note">* Wajib diisi</span>
+              </div>
+              <label class="field">
+                <span>Nilai pokok pembiayaan / outstanding awal <b>*</b></span>
+                <div class="input-wrap"><span class="prefix">Rp</span><input id="principal" name="principal" type="text" value="10.000.000" required inputmode="numeric" autocomplete="off"></div>
+                <small>Pokok awal saja, tidak termasuk margin efektif.</small>
+              </label>
+              <label class="field">
+                <span>Persentase margin efektif per tahun <b>*</b></span>
+                <div class="input-wrap"><input id="margin-rate" name="marginRate" type="number" min="0" step="0.01" value="10" required inputmode="decimal"><span class="suffix">% per tahun</span></div>
+                <small>Margin setiap periode dihitung dari outstanding pokok awal × rate tahunan ÷ 12.</small>
+              </label>
+              <label class="field">
+                <span>Tanggal mulai / pencairan <b>*</b></span>
+                <input id="start-date" name="startDate" type="date" required>
+                <small>Angsuran pertama sebulan kemudian pada tanggal yang sama, atau hari terakhir bulan tersebut.</small>
+              </label>
+              <label class="field">
+                <span>Tenor <b>*</b></span>
+                <div class="input-wrap"><input id="tenor" name="tenor" type="number" min="1" step="1" value="12" required inputmode="numeric"><span class="suffix">bulan</span></div>
+                <small>Masukkan tenor dalam bulan.</small>
+              </label>
+              <div class="margin-actions">
+                <button class="button button-primary" type="submit">Hitung jadwal <span aria-hidden="true">→</span></button>
+                <button class="button button-secondary" id="refresh-margin" type="button">Refresh isian data</button>
+              </div>
+            </form>
+
+            <div class="result-card" aria-live="polite">
+              <div class="result-card-header">
+                <div><span class="result-overline">RATE MARGIN PER TAHUN</span><h3>Hasil perhitungan</h3></div>
+                <span class="result-symbol">↗</span>
+              </div>
+              <div class="rate-result"><strong id="annual-rate">—</strong><span>rate tahunan · dibagi 12 per periode</span></div>
+              <div class="result-divider"></div>
+              <div class="result-stats">
+                <div><span>Harga jual / total piutang otomatis</span><strong id="sale-price-total">—</strong></div>
+                <div><span>Margin kontrak</span><strong id="total-margin">—</strong></div>
+                <div><span>Angsuran bulan pertama</span><strong id="monthly-payment">—</strong></div>
+                <div><span>Angsuran bulan terakhir</span><strong id="last-payment">—</strong></div>
+              </div>
+              <p class="result-footnote">Pokok dibayar sama setiap bulan; margin periode dihitung dari outstanding pokok awal × rate tahunan ÷ 12, sehingga total angsuran menurun. Simulasi tidak memasukkan biaya transaksi atau biaya administrasi.</p>
+            </div>
+          </div>
+
+          <div class="schedule-card">
+            <div class="schedule-heading">
+              <div><span class="section-kicker">RINCIAN PERIODE</span><h3>Jadwal pengakuan margin</h3></div>
+              <button type="button" class="button button-quiet" id="download-schedule" disabled>Unduh Excel <span aria-hidden="true">↓</span></button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Tanggal angsuran</th><th>Pokok angsuran</th><th>Margin efektif</th><th>Angsuran total</th><th>Sisa outstanding pokok</th></tr></thead>
+                <tbody id="schedule-body"><tr class="empty-row"><td colspan="5">Masukkan data pembiayaan untuk melihat jadwal.</td></tr></tbody>
+                <tfoot id="schedule-total" hidden><tr><th scope="row">Total</th><td></td><td></td><td></td><td></td></tr></tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="calculator-panel" id="ckpn-panel" role="tabpanel" aria-labelledby="ckpn-tab" hidden>
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">02 / PENURUNAN NILAI</span>
+              <h2>Estimasi CKPN pembiayaan</h2>
+              <p>Estimasi berbasis EAD, probabilitas gagal bayar, dan kerugian saat gagal bayar.</p>
+            </div>
+            <span class="method-pill"><span></span> Pendekatan PD × LGD × EAD</span>
+          </div>
+          <div class="calculator-grid">
+            <form id="ckpn-form" class="input-card">
+              <div class="card-title-row">
+                <h3>Asumsi eksposur</h3>
+                <span class="required-note">* Wajib diisi</span>
+              </div>
+              <label class="field">
+                <span>Nama nasabah / referensi <b>*</b></span>
+                <input id="facility-name" name="facilityName" type="text" maxlength="80" placeholder="Contoh: Pembiayaan 001" required>
+              </label>
+              <div class="field-pair">
+                <label class="field">
+                  <span>Plafon pembiayaan <b>*</b></span>
+                  <div class="input-wrap"><span class="prefix">Rp</span><input id="financing-limit" name="financingLimit" type="text" required inputmode="numeric" autocomplete="off"></div>
+                </label>
+                <label class="field">
+                  <span>Margin kontrak <b>*</b></span>
+                  <div class="input-wrap"><span class="prefix">Rp</span><input id="financing-margin" name="financingMargin" type="text" required inputmode="numeric" autocomplete="off"></div>
+                  <small>Masukkan total margin kontrak dalam rupiah.</small>
+                </label>
+              </div>
+              <label class="field">
+                <span>Stage penurunan nilai <b>*</b></span>
+                <select id="stage" name="stage">
+                  <option value="1">Stage 1 — risiko kredit tidak meningkat signifikan</option>
+                  <option value="2">Stage 2 — risiko kredit meningkat signifikan</option>
+                  <option value="3">Stage 3 — aset mengalami penurunan nilai</option>
+                </select>
+              </label>
+              <div class="field-pair">
+                <label class="field">
+                  <span>EAD / eksposur saat gagal bayar <b>*</b></span>
+                  <div class="input-wrap"><span class="prefix">Rp</span><input id="ead" name="ead" type="text" value="10.000.000" required inputmode="numeric"></div>
+                </label>
+                <label class="field">
+                  <span id="pd-label">PD 12 bulan <b>*</b></span>
+                  <div class="input-wrap"><input id="pd" name="pd" type="number" min="0" max="100" step="0.01" value="2" required><span class="suffix">%</span></div>
+                </label>
+              </div>
+              <div class="field-pair">
+                <label class="field">
+                  <span>LGD setelah pemulihan <b>*</b></span>
+                  <div class="input-wrap"><input id="lgd" name="lgd" type="number" min="0" max="100" step="0.01" value="45" required><span class="suffix">%</span></div>
+                </label>
+                <label class="field">
+                  <span>Suku bunga efektif tahunan <b>*</b></span>
+                  <div class="input-wrap"><input id="discount-rate" name="discountRate" type="number" min="0" max="1000" step="0.01" value="18" required><span class="suffix">%</span></div>
+                </label>
+              </div>
+              <label class="field">
+                <span>Perkiraan waktu shortfall</span>
+                <div class="input-wrap"><input id="loss-timing" name="lossTiming" type="number" min="0" max="360" step="1" value="6" required><span class="suffix">bulan</span></div>
+              </label>
+              <div class="stage-note" id="stage-note">Stage 1: estimasi menggunakan PD gagal bayar 12 bulan.</div>
+              <button class="button button-primary button-full" type="submit">Hitung estimasi CKPN <span aria-hidden="true">→</span></button>
+            </form>
+
+            <div class="result-card ckpn-result" aria-live="polite">
+              <div class="result-card-header">
+                <div><span class="result-overline">ESTIMASI SETELAH DISKONTO</span><h3>Hasil perhitungan</h3></div>
+                <span class="result-symbol">◈</span>
+              </div>
+              <div class="rate-result"><strong id="ckpn-amount">—</strong><span>estimasi CKPN</span></div>
+              <div class="result-divider"></div>
+              <div class="result-stats">
+                <div><span>Kerugian sebelum diskonto</span><strong id="undiscounted-loss">—</strong></div>
+                <div><span>Faktor diskonto</span><strong id="discount-factor">—</strong></div>
+                <div><span>Stage pengukuran</span><strong id="result-stage">—</strong></div>
+              </div>
+              <p class="result-footnote">Rumus indikatif: EAD × PD × LGD, lalu didiskontokan ke waktu shortfall.</p>
+              <p class="result-footnote">Setelah perhitungan berhasil, data otomatis tersimpan di List Pembiayaan CKPN.</p>
+            </div>
+          </div>
+
+          <div class="schedule-card portfolio-card">
+            <div class="schedule-heading">
+              <div><span class="section-kicker">RINGKASAN PORTOFOLIO</span><h3>Rekap estimasi CKPN</h3><p class="subheading">Tersimpan lokal di browser ini saja.</p></div>
+              <div class="schedule-actions">
+                <button type="button" class="button button-quiet" id="download-portfolio" disabled>Unduh Excel <span aria-hidden="true">↓</span></button>
+                <button type="button" class="button button-danger-quiet" id="clear-portfolio" disabled>Hapus rekap</button>
+              </div>
+            </div>
+            <div class="portfolio-total"><span>Total estimasi CKPN</span><strong id="portfolio-total">Rp0</strong></div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Nasabah / referensi</th><th>Stage</th><th>Plafon</th><th>Margin</th><th>EAD</th><th>PD</th><th>LGD</th><th>Estimasi CKPN</th><th><span class="sr-only">Aksi</span></th></tr></thead>
+                <tbody id="portfolio-body"><tr class="empty-row"><td colspan="9">Belum ada eksposur. Isi dan hitung formulir CKPN untuk menambahkan data secara otomatis.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="calculator-panel" id="financing-list-panel" role="tabpanel" aria-labelledby="financing-list-tab" hidden>
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">03 / BROSUR</span>
+              <h2>Brosur Simulasi Angsuran</h2>
+              <p>Tabel angsuran bulan pertama untuk plafon Rp10 juta sampai Rp500 juta, siap dicetak atau diunduh ke Excel.</p>
+            </div>
+          </div>
+          <div class="schedule-card brosur-card">
+            <div class="schedule-heading">
+              <div>
+                <span class="section-kicker">SIMULASI ANGSURAN</span>
+                <h3 id="brosur-title">Brosur Pembiayaan Bank Syariah Saruma</h3>
+                <p class="subheading" id="brosur-subtitle"></p>
+              </div>
+              <div class="schedule-actions">
+                <button type="button" class="button button-quiet" id="toggle-brosur-editor" aria-expanded="true">Sembunyikan editor</button>
+                <button type="button" class="button button-quiet" id="print-brosur">Cetak <span aria-hidden="true">⎙</span></button>
+                <button type="button" class="button button-quiet" id="download-brosur">Simpan Excel <span aria-hidden="true">↓</span></button>
+              </div>
+            </div>
+            <div class="brosur-editor" id="brosur-editor">
+              <div class="brosur-editor-grid">
+                <label>Judul brosur<input type="text" id="brosur-title-input"></label>
+                <label>Sub judul<input type="text" id="brosur-subtitle-input"></label>
+                <label class="brosur-wide">Catatan bawah (syarat &amp; ketentuan, kontak, dll.)<textarea id="brosur-note-input" rows="3"></textarea></label>
+                <label>Warna judul tabel<input type="color" id="brosur-color-head"></label>
+                <label>Warna teks judul tabel<input type="color" id="brosur-color-headtext"></label>
+                <label>Warna baris selang-seling<input type="color" id="brosur-color-stripe"></label>
+                <label>Warna teks judul brosur<input type="color" id="brosur-color-title"></label>
+                <label>Ukuran huruf tabel<input type="range" id="brosur-font-size" min="9" max="16" step="1"></label>
+              </div>
+              <details class="brosur-pick" open>
+                <summary>Kolom tenor (hilangkan yang tidak perlu)</summary>
+                <div class="brosur-pick-actions"><button type="button" class="button button-quiet" data-pick="tenor-all">Pilih semua</button><button type="button" class="button button-quiet" data-pick="tenor-none">Kosongkan</button></div>
+                <div class="brosur-chips" id="brosur-tenor-picks"></div>
+              </details>
+              <details class="brosur-pick">
+                <summary>Baris plafon (hilangkan yang tidak perlu)</summary>
+                <div class="brosur-pick-actions"><button type="button" class="button button-quiet" data-pick="amount-all">Pilih semua</button><button type="button" class="button button-quiet" data-pick="amount-none">Kosongkan</button></div>
+                <div class="brosur-chips" id="brosur-amount-picks"></div>
+              </details>
+              <button type="button" class="button button-quiet" id="reset-brosur">Kembalikan ke bawaan</button>
+            </div>
+            <div class="table-scroll">
+              <table class="brosur-table" id="brosur-table"></table>
+            </div>
+            <p class="brosur-note" id="brosur-note"></p>
+          </div>
+        </section>
+        <section class="calculator-panel" id="micro-panel" role="tabpanel" aria-labelledby="micro-tab" hidden>
+          <div class="panel-heading">
+            <div><span class="section-kicker">03 / PEMBIAYAAN MIKRO</span><h2>Formulir Aplikasi Pembiayaan</h2><p>Isi data pemohon, usaha, agunan, dan dokumen sesuai formulir pengajuan.</p></div>
+          </div>
+          <form id="micro-form" class="micro-form-card">
+            <div id="micro-editor">
+              <section class="micro-section"><h3>Informasi Pembiayaan</h3>
+                <div class="micro-grid">
+                  <fieldset class="micro-field micro-choice-field"><legend>Jenis pembiayaan</legend><div class="micro-check-grid">
+                    <label><input type="checkbox" name="financing-type" value="Pembiayaan Murabahah"> Pembiayaan Murabahah</label><label><input type="checkbox" name="financing-type" value="Pembiayaan Musyarakah"> Pembiayaan Musyarakah</label><label><input type="checkbox" name="financing-type" value="Pembiayaan Ijarah Multijasa"> Pembiayaan Ijarah Multijasa</label>
+                  </div></fieldset>
+                  <label class="micro-field"><span>Tanggal aplikasi</span><input id="application-date" type="date"></label>
+                  <label class="micro-field"><span>Plafond yang diminta (Rp)</span><input id="requested-amount" type="number" min="0" inputmode="numeric"></label>
+                  <label class="micro-field"><span>Jangka waktu</span><div class="micro-input-suffix"><input id="financing-term" type="number" min="1" step="1" inputmode="numeric"><span>tahun</span></div></label>
+                  <label class="micro-field"><span>Tujuan pembiayaan</span><input id="financing-purpose"></label>
+                </div>
+              </section>
+              <section class="micro-section"><h3>Data Pemohon</h3>
+                <div class="micro-grid">
+                  <label class="micro-field"><span>Nama sesuai KTP *</span><input id="applicant-name" required></label>
+                  <label class="micro-field"><span>Nama panggilan</span><input id="nickname"></label>
+                  <label class="micro-field"><span>Jenis kelamin</span><select id="gender"><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></label>
+                  <label class="micro-field"><span>Nomor KTP</span><input id="identity-number"></label>
+                  <label class="micro-field"><span>KTP berlaku sampai</span><input id="identity-expiry" type="date"></label>
+                  <div class="micro-field"><span>Tempat &amp; tanggal lahir</span><div class="micro-grid micro-birth-pair"><input id="birth-place" aria-label="Tempat lahir"><input id="birth-date" type="date" aria-label="Tanggal lahir"></div></div>
+                  <label class="micro-field micro-field-wide"><span>Alamat sesuai KTP</span><textarea id="identity-address"></textarea></label>
+                  <label class="micro-field micro-field-wide"><span>Alamat tempat tinggal saat ini</span><textarea id="current-address"></textarea></label>
+                  <label class="micro-field"><span>Lama menempati rumah tinggal</span><div class="micro-input-suffix"><input id="home-residence-years" type="number" min="0"><span>tahun</span></div></label>
+                  <fieldset class="micro-field micro-choice-field micro-field-wide"><legend>Status tempat tinggal saat ini</legend><div class="micro-check-grid">
+                    <label><input type="checkbox" name="home-status" value="Milik sendiri"> Milik sendiri</label><label><input type="checkbox" name="home-status" value="Warisan"> Warisan</label><label><input type="checkbox" name="home-status" value="Kontrakan"> Kontrakan</label><label><input type="checkbox" name="home-status" value="Milik keluarga"> Milik keluarga</label><label><input type="checkbox" name="home-status" value="Kost"> Kost</label><label><input type="checkbox" name="home-status" value="Lainnya"> Lainnya</label>
+                  </div></fieldset>
+                  <label class="micro-field"><span>Nama ibu kandung</span><input id="mother-name"></label>
+                  <label class="micro-field"><span>Pendidikan terakhir</span><select id="education"><option value="">Pilih</option><option>SD</option><option>SMP</option><option>SMA / SMK</option><option>D1 / D2 / D3</option><option>S1</option><option>S2</option><option>S3</option></select></label>
+                  <label class="micro-field"><span>Status perkawinan</span><select id="marital-status"><option value="">Pilih</option><option>Belum menikah</option><option>Menikah</option><option>Janda / Duda</option></select></label>
+                  <label class="micro-field"><span>Jumlah tanggungan</span><div class="micro-input-suffix"><input id="dependents" type="number" min="0"><span>orang</span></div></label>
+                  <label class="micro-field"><span>No. handphone</span><input id="applicant-phone" type="tel"></label>
+                </div>
+              </section>
+              <section class="micro-section"><h3>Data Pasangan</h3>
+                <div class="micro-grid">
+                  <label class="micro-field"><span>Nama pasangan</span><input id="spouse-name"></label>
+                  <label class="micro-field"><span>No. ID pasangan</span><input id="spouse-identity"></label>
+                  <label class="micro-field"><span>Nomor handphone pasangan</span><input id="spouse-phone" type="tel"></label>
+                  <label class="micro-field"><span>Alamat tempat tinggal saat ini</span><input id="spouse-address"></label>
+                  <fieldset class="micro-field micro-choice-field micro-field-wide"><legend>Status hubungan / referensi</legend><div class="micro-check-grid">
+                    <label><input type="checkbox" name="reference-relation" value="Orang tua"> Orang tua</label><label><input type="checkbox" name="reference-relation" value="Keluarga"> Keluarga</label><label><input type="checkbox" name="reference-relation" value="Tetangga"> Tetangga</label><label><input type="checkbox" name="reference-relation" value="Saudara"> Saudara</label><label><input type="checkbox" name="reference-relation" value="Rekan kerja"> Rekan kerja</label><label><input type="checkbox" name="reference-relation" value="Lainnya"> Lainnya</label>
+                  </div></fieldset>
+                </div>
+              </section>
+              <section class="micro-section"><h3>Data Usaha</h3>
+                <div class="micro-grid">
+                  <label class="micro-field"><span>Tempat usaha</span><input id="business-name"></label>
+                  <label class="micro-field"><span>Bidang usaha</span><input id="business-sector"></label>
+                  <label class="micro-field"><span>Alamat lokasi usaha</span><input id="business-address"></label>
+                  <label class="micro-field"><span>Jarak lokasi usaha</span><input id="business-distance"></label>
+                  <label class="micro-field"><span>Lama usaha</span><div class="micro-input-suffix"><input id="business-years" type="number" min="0"><span>tahun</span></div></label>
+                  <label class="micro-field"><span>Lama menempati lokasi</span><div class="micro-input-suffix"><input id="business-location-years" type="number" min="0"><span>tahun</span></div></label>
+                  <label class="micro-field"><span>No. handphone</span><input id="business-phone" type="tel"></label>
+                  <label class="micro-field"><span>Omset rata-rata/bulan</span><input id="business-turnover" type="number" min="0" inputmode="numeric"></label>
+                  <label class="micro-field"><span>Pendapatan rata-rata/bulan</span><input id="business-income" type="number" min="0" inputmode="numeric"></label>
+                  <label class="micro-field"><span>Jumlah hari kerja</span><input id="business-workdays" type="number" min="0" max="31"></label>
+                  <label class="micro-field"><span>Kemampuan angsuran</span><input id="installment-capacity" type="number" min="0" inputmode="numeric"></label>
+                </div>
+              </section>
+              <section class="micro-section"><h3>Agunan yang Dijaminkan</h3>
+                <div class="micro-grid">
+                  <fieldset class="micro-field micro-choice-field"><legend>Bentuk agunan</legend><div class="micro-check-grid">
+                    <label><input type="checkbox" name="collateral-type" value="Tanah kosong"> Tanah kosong</label><label><input type="checkbox" name="collateral-type" value="Deposito"> Deposito</label><label><input type="checkbox" name="collateral-type" value="Tanah & bangunan"> Tanah &amp; bangunan</label><label><input type="checkbox" name="collateral-type" value="Surat berharga"> Surat berharga</label><label><input type="checkbox" name="collateral-type" value="Kendaraan"> Kendaraan</label><label><input type="checkbox" name="collateral-type" value="Lainnya"> Lainnya</label>
+                  </div></fieldset>
+                  <fieldset class="micro-field micro-choice-field"><legend>Hak kepemilikan</legend><div class="micro-check-grid">
+                    <label><input type="checkbox" name="collateral-owner" value="Sendiri"> Sendiri</label><label><input type="checkbox" name="collateral-owner" value="Orang tua"> Orang tua</label><label><input type="checkbox" name="collateral-owner" value="Pasangan"> Pasangan</label><label><input type="checkbox" name="collateral-owner" value="Anak"> Anak</label><label><input type="checkbox" name="collateral-owner" value="Lainnya"> Lainnya</label>
+                  </div></fieldset>
+                  <label class="micro-field micro-field-wide"><span>Keterangan agunan</span><textarea id="collateral-details" rows="2"></textarea></label>
+                  <fieldset class="micro-field micro-choice-field micro-field-wide"><legend>Informasi kunjungan / referensi</legend><div class="micro-check-grid">
+                    <label><input type="checkbox" name="contact-source" value="Didatangi pihak Bank"> Didatangi pihak Bank</label><label><input type="checkbox" name="contact-source" value="Mendatangi pihak Bank"> Mendatangi pihak Bank</label><label><input type="checkbox" name="contact-source" value="Datang sendiri ke Bank"> Datang sendiri ke Bank</label><label><input type="checkbox" name="contact-source" value="Referensi Nasabah lama"> Referensi Nasabah lama</label>
+                  </div></fieldset>
+                </div>
+              </section>
+              <section class="micro-section"><h3>Kelengkapan Dokumen</h3>
+                <div class="micro-check-grid micro-check-grid-wide">
+                  <label><input type="checkbox" name="documents" value="FC KTP Pemohon & Pasangan yang berlaku"> FC KTP Pemohon &amp; Pasangan yang berlaku</label><label><input type="checkbox" name="documents" value="FC Agunan"> FC Agunan</label><label><input type="checkbox" name="documents" value="FC Surat Nikah / Cerai"> FC Surat Nikah / Cerai</label><label><input type="checkbox" name="documents" value="FC Legalitas Usaha"> FC Legalitas Usaha</label><label><input type="checkbox" name="documents" value="FC Kartu Keluarga"> FC Kartu Keluarga</label><label><input type="checkbox" name="documents" value="FC PBB Tahun Terakhir"> FC PBB Tahun Terakhir</label><label><input type="checkbox" name="documents" value="FC NPWP"> FC NPWP</label><label><input type="checkbox" name="documents" value="Rincian Anggaran Belanja"> Rincian Anggaran Belanja</label><label><input type="checkbox" name="documents" value="Rek Koran 6 bulan terakhir"> Rek Koran 6 bulan terakhir</label>
+                  <label class="micro-field"><span>Keterangan lainnya</span><input id="other-documents"></label>
+                </div>
+              </section>
+              <section class="micro-section"><h3>Pernyataan dan Tanda Tangan</h3>
+                <label class="micro-field"><span>Nama Suami/Istri/Penanggung</span><input id="guarantor-name"></label>
+                <label class="micro-field"><span>Nama Marketing</span><input id="marketing-name"></label>
+              </section>
+              <div class="form-action-row">
+                <button id="micro-confirm" class="button button-secondary" type="button">Confirm</button>
+                <button id="micro-refresh" class="button button-quiet" type="button">Refresh</button>
+              </div>
+              <button class="button button-primary button-full" type="submit">Buat formulir pembiayaan mikro</button>
+            </div>
+            <div id="micro-print-root" hidden>
+              <div class="print-actions"><button id="micro-edit" class="button button-quiet" type="button">Edit</button><button id="micro-print" class="button button-primary" type="button">Cetak / PDF</button></div>
+              <article id="micro-document-sections" class="micro-document"></article>
+            </div>
+          </form>
+        </section>
+
+        <section class="calculator-panel" id="consumer-panel" role="tabpanel" aria-labelledby="consumer-tab" hidden>
+          <div class="panel-heading">
+            <div><span class="section-kicker">04 / PEMBIAYAAN KONSUMTIF</span><h2>Formulir Permohonan Pembiayaan Konsumtif</h2><p>Isi data pribadi, pekerjaan, tambahan, dan fasilitas yang dimohonkan.</p></div>
+          </div>
+          <form id="consumer-form" class="micro-form-card">
+            <div id="consumer-editor">
+              <section class="micro-section"><h3>Data Pribadi</h3>
+                <div class="micro-grid">
+                  <label class="micro-field"><span>Nama lengkap *</span><input id="consumer-name" required></label>
+                  <label class="micro-field"><span>No. KTP</span><input id="consumer-identity"></label>
+                  <label class="micro-field"><span>Masa berlaku KTP</span><input id="consumer-identity-expiry" type="date"></label>
+                  <label class="micro-field"><span>Tempat lahir</span><input id="consumer-birth-place"></label>
+                  <label class="micro-field"><span>Tanggal lahir</span><input id="consumer-birth-date" type="date"></label>
+                  <fieldset class="micro-field micro-choice-field"><legend>Jenis kelamin</legend><div class="micro-check-grid">
+                    <label><input type="checkbox" name="consumer-gender" value="Laki-laki"> Laki-laki</label><label><input type="checkbox" name="consumer-gender" value="Perempuan"> Perempuan</label>
+                  </div></fieldset>
+                  <label class="micro-field micro-field-wide"><span>Alamat tinggal (saat ini)</span><textarea id="consumer-current-address"></textarea></label>
+                  <label class="micro-field"><span>Kode pos</span><input id="consumer-current-postal-code" inputmode="numeric"></label>
+                  <label class="micro-field micro-field-wide"><span>Alamat tinggal (sesuai KTP)</span><textarea id="consumer-identity-address"></textarea></label>
+                  <label class="micro-field"><span>Kode pos</span><input id="consumer-identity-postal-code" inputmode="numeric"></label>
+                  <label class="micro-field"><span>Nomor HP</span><input id="consumer-phone" type="tel"></label>
+                  <label class="micro-field"><span>Email pribadi</span><input id="consumer-email" type="email"></label>
+                  <label class="micro-field"><span>Agama</span><input id="consumer-religion"></label>
+                  <label class="micro-field"><span>Nama ibu kandung</span><input id="consumer-mother-name"></label>
+                  <label class="micro-field"><span>No. kartu keluarga</span><input id="consumer-family-card"></label>
+                  <fieldset class="micro-field micro-choice-field"><legend>Pendidikan</legend><div class="micro-check-grid micro-check-grid-wide">
+                    <label><input type="checkbox" name="consumer-education" value="SD"> SD</label><label><input type="checkbox" name="consumer-education" value="SMP"> SMP</label><label><input type="checkbox" name="consumer-education" value="SMU"> SMU</label><label><input type="checkbox" name="consumer-education" value="D3"> D3</label><label><input type="checkbox" name="consumer-education" value="S1"> S1</label><label><input type="checkbox" name="consumer-education" value="S2"> S2</label><label><input type="checkbox" name="consumer-education" value="S3"> S3</label>
+                  </div></fieldset>
+                  <fieldset class="micro-field micro-choice-field"><legend>Status perkawinan</legend><div class="micro-check-grid">
+                    <label><input type="checkbox" name="consumer-marital-status" value="Menikah"> Menikah</label><label><input type="checkbox" name="consumer-marital-status" value="Belum menikah"> Belum menikah</label><label><input type="checkbox" name="consumer-marital-status" value="Janda/Duda"> Janda/Duda</label>
+                  </div></fieldset>
+                  <label class="micro-field"><span>Jumlah tanggungan</span><input id="consumer-dependents" type="number" min="0"></label>
+                  <fieldset class="micro-field micro-choice-field"><legend>Status rumah</legend><div class="micro-check-grid micro-check-grid-wide">
+                    <label><input type="checkbox" name="consumer-home-status" value="Milik sendiri"> Milik sendiri</label><label><input type="checkbox" name="consumer-home-status" value="Milik keluarga"> Milik keluarga</label><label><input type="checkbox" name="consumer-home-status" value="Kontrakan"> Kontrakan</label><label><input type="checkbox" name="consumer-home-status" value="Perusahaan"> Perusahaan</label><label><input type="checkbox" name="consumer-home-status" value="Lainnya"> Lainnya</label>
+                  </div></fieldset>
+                  <label class="micro-field"><span>Lama menempati rumah</span><div class="micro-input-suffix"><input id="consumer-home-years" type="number" min="0"><span>tahun</span></div></label>
+                </div>
+              </section>
+              <section class="micro-section"><h3>Data Pekerjaan dan Penghasilan</h3>
+                <div class="micro-grid">
+                  <label class="micro-field"><span>Nama perusahaan/instansi</span><input id="consumer-employer"></label>
+                  <label class="micro-field"><span>Nomor pegawai</span><input id="consumer-employee-number"></label>
+                  <label class="micro-field"><span>Divisi/bagian</span><input id="consumer-division"></label>
+                  <label class="micro-field"><span>Pangkat/jabatan</span><input id="consumer-position"></label>
+                  <label class="micro-field"><span>Masa kerja - tahun</span><input id="consumer-work-years" type="number" min="0"></label>
+                  <label class="micro-field"><span>Masa kerja - bulan</span><input id="consumer-work-months" type="number" min="0" max="11"></label>
+                  <label class="micro-field micro-field-wide"><span>Alamat kantor</span><textarea id="consumer-office-address"></textarea></label>
+                  <label class="micro-field"><span>Telepon kantor</span><input id="consumer-office-phone" type="tel"></label>
+                  <label class="micro-field"><span>Penghasilan/bulan</span><input id="consumer-income" type="number" min="0"></label>
+                  <label class="micro-field"><span>Biaya hidup/bulan</span><input id="consumer-living-cost" type="number" min="0"></label>
+                </div>
+              </section>
+              <section class="micro-section"><h3>Data Tambahan</h3>
+                <div class="micro-grid">
+                  <label class="micro-field"><span>Nama</span><input id="consumer-additional-name"></label>
+                  <fieldset class="micro-field micro-choice-field micro-field-wide"><legend>Status hubungan</legend><div class="micro-check-grid micro-check-grid-wide">
+                    <label><input type="checkbox" name="consumer-relationship" value="Suami/Istri"> Suami/Istri</label><label><input type="checkbox" name="consumer-relationship" value="Anak"> Anak</label><label><input type="checkbox" name="consumer-relationship" value="Saudara/i"> Saudara/i</label><label><input type="checkbox" name="consumer-relationship" value="Ayah"> Ayah</label><label><input type="checkbox" name="consumer-relationship" value="Ibu"> Ibu</label><label><input type="checkbox" name="consumer-relationship" value="Lainnya"> Lainnya</label>
+                  </div></fieldset>
+                  <label class="micro-field"><span>Pekerjaan</span><input id="consumer-additional-job"></label>
+                  <label class="micro-field"><span>No. KTP</span><input id="consumer-additional-identity"></label>
+                  <label class="micro-field"><span>Masa berlaku KTP</span><input id="consumer-additional-expiry" type="date"></label>
+                  <label class="micro-field"><span>No. HP</span><input id="consumer-additional-phone" type="tel"></label>
+                  <label class="micro-field"><span>Tempat lahir</span><input id="consumer-additional-birth-place"></label>
+                  <label class="micro-field"><span>Tanggal lahir</span><input id="consumer-additional-birth-date" type="date"></label>
+                </div>
+              </section>
+              <section class="micro-section"><h3>Fasilitas yang Dimohonkan</h3>
+                <div class="micro-grid">
+                  <label class="micro-field"><span>Instansi</span><input id="consumer-institution"></label>
+                  <label class="micro-field"><span>Jumlah pembiayaan</span><input id="consumer-financing-amount" type="number" min="0"></label>
+                  <label class="micro-field"><span>Jangka waktu</span><input id="consumer-financing-term"></label>
+                  <label class="micro-field"><span>Angsuran yang dimohonkan</span><input id="consumer-installment" type="number" min="0"></label>
+                  <label class="micro-field micro-field-wide"><span>Tujuan pembiayaan</span><textarea id="consumer-purpose"></textarea></label>
+                  <label class="micro-field"><span>Kota penandatanganan</span><input id="consumer-signing-city"></label>
+                  <label class="micro-field"><span>Tanggal penandatanganan</span><input id="consumer-signing-date" type="date"></label>
+                </div>
+              </section>
+              <section class="micro-section"><h3>Dokumen yang Dilampirkan</h3>
+                <div class="micro-check-grid">
+                  <label><input type="checkbox" name="consumer-documents" value="Foto Copy KTP (suami &amp; isteri)"> Foto Copy KTP (suami &amp; isteri)</label>
+                  <label><input type="checkbox" name="consumer-documents" value="Foto Copy Kartu Keluarga"> Foto Copy Kartu Keluarga</label>
+                  <label><input type="checkbox" name="consumer-documents" value="Foto Copy Akte Nikah/Cerai"> Foto Copy Akte Nikah/Cerai</label>
+                  <label><input type="checkbox" name="consumer-documents" value="Foto Copy NPWP &gt;50 juta"> Foto Copy NPWP &gt;50 juta</label>
+                  <label><input type="checkbox" name="consumer-documents" value="Surat Keterangan Belum Menikah"> Surat Keterangan Belum Menikah (bila belum menikah)</label>
+                  <label><input type="checkbox" name="consumer-documents" value="Asli SK CPNS, SK PNS, SK Kenaikan Pangkat Terakhir &amp; Asli Taspen"> Asli SK CPNS, SK PNS, SK Kenaikan Pangkat Terakhir &amp; Asli Taspen</label>
+                  <label><input type="checkbox" name="consumer-documents" value="Foto Copy Karpeg"> Foto Copy Karpeg</label>
+                  <label><input type="checkbox" name="consumer-documents" value="Asli surat rekomendasi pimpinan instansi"> Asli surat rekomendasi pimpinan instansi</label>
+                </div>
+              </section>
+              <div class="form-action-row">
+                <button id="consumer-confirm" class="button button-secondary" type="button">Confirm</button>
+                <button id="consumer-refresh" class="button button-quiet" type="button">Refresh</button>
+              </div>
+              <button class="button button-primary button-full" type="submit">Buat formulir pembiayaan konsumtif</button>
+            </div>
+            <div id="consumer-print-root" hidden>
+              <div class="print-actions"><button id="consumer-edit" class="button button-quiet" type="button">Edit</button><button id="consumer-save-as" class="button button-secondary" type="button">Save As (.doc)</button><button id="consumer-print" class="button button-primary" type="button">Cetak / PDF</button></div>
+              <article id="consumer-document-sections" class="consumer-print-document"></article>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>© 2026 Saruma Sejahtera · PT Bank Perekonomian Rakyat Syariah</span>
+      <span>Creator: <strong>Zycannn</strong></span>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="micro-finance.js"></script>
+    <script src="consumer-finance.js"></script>
+    <script src="app.js?v=9"></script>
+    <script src="brosur.js?v=3"></script>
+  </body>
+</html>

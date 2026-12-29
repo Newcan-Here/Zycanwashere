@@ -1,0 +1,37 @@
+# Kalkulator Pembiayaan Syariah BPRS
+
+Aplikasi berbahasa Indonesia untuk:
+
+- Menampilkan foto tim dengan keterangan **Part Of Bank Syariah Saruma** pada menu utama setelah login.
+- Menyusun simulasi jadwal murabahah dengan pokok tetap per bulan dan margin menurun berdasarkan outstanding awal periode. Inputnya plafon, persentase margin per tahun, tenor, dan tanggal mulai/pencairan; harga jual/total piutang serta angsuran dihitung otomatis.
+- Jadwal dimulai satu bulan setelah tanggal mulai, pada tanggal kalender yang sama (atau hari terakhir bulan jika tanggal tersebut tidak ada). Margin per periode dihitung sebagai outstanding awal × rate tahunan ÷ 12.
+- Jadwal dan unduhan Excel menampilkan total pokok, margin, angsuran, serta sisa outstanding akhir (bukan penjumlahan sisa setiap periode). Tombol **Refresh isian data** mengosongkan formulir dan hasil jadwal margin.
+- Mengisi formulir Pembiayaan Mikro dengan pilihan akad, data pemohon/pasangan, usaha, agunan, dan checklist dokumen, lalu membuat lembar formulir berorientasi landscape yang dapat dicetak atau disimpan sebagai PDF.
+- Mengisi formulir Pembiayaan Konsumtif berdasarkan contoh formulir, termasuk pilihan data pribadi, pekerjaan, data tambahan, fasilitas, dan dokumen; hasilnya ditampilkan dalam dua halaman A4 potret untuk dicetak atau disimpan sebagai PDF.
+- Tombol **Confirm** pada formulir Mikro dan Konsumtif mengirim nama debitur serta plafon ke Estimasi CKPN; **Refresh** mengosongkan formulir yang sedang dibuka.
+- Menyimpan formulir Pembiayaan Konsumtif sebagai dokumen Word (.doc) melalui tombol **Save As**.
+- Membuat estimasi CKPN indikatif dengan pendekatan `EAD × PD × LGD`, kemudian mendiskontokan estimasi kerugian menggunakan tingkat efektif dan waktu shortfall.
+- Menyediakan menu **Brosur**: tabel simulasi angsuran bulanan plafon Rp10 juta sampai Rp500 juta (kelipatan Rp10 juta) dengan tenor 12, 24, sampai 180 bulan, margin 22,5% per tahun dari sisa pokok (angsuran bulan pertama). Dapat dicetak (A4 landscape) atau disimpan sebagai Excel (.xlsx). Hasil CKPN tetap tersimpan lokal di browser pada rekap Estimasi CKPN.
+- Mengunduh jadwal margin sebagai workbook Excel (.xlsx) dengan formula pokok, margin, angsuran, dan sisa outstanding; rekap estimasi CKPN juga dapat diunduh sebagai workbook Excel.
+- Menyediakan menu **Laporan** setelah login untuk unggah PDF kategori Teller, Customer Service, Operasional, IT, serta Menrisk dengan subkategori SOP dan Laporan Lainnya. Daftar laporan dapat difilter berdasarkan bulan dan tahun. Menrisk tidak memilih kantor dan laporannya dapat dilihat bersama oleh akun yang memiliki akses menu Laporan; kategori lainnya tetap dibatasi per kantor. Nama laporan, kantor (untuk kategori selain Menrisk), nama akun pelapor, tanggal, dan jam unggah WIT dicatat, dengan batas 10 MB per PDF.
+- Menyediakan halaman publik **Respon Nasabah** yang dapat dibuka tanpa login, dengan reaksi satu kali per browser dan rekap jumlah serta persentase tiap reaksi. Identitas nasabah tidak dikumpulkan; browser yang berbeda atau penghapusan cookie dapat mengirim respons lain. URL publik dan QR untuk dibagikan kepada nasabah dapat dilihat setelah login.
+
+## Login dan menjalankan
+
+Aplikasi menggunakan autentikasi PHP dan MySQL. Pembuatan admin pertama tersedia satu kali melalui `setup.php` tanpa kunci setup; jangan buka halaman ini ke internet sebelum admin pertama dibuat. Setelah itu, admin mengelola akun melalui menu **Setup** di menu utama, dengan pilihan **Setup User** dan **Setup Fasilitas**. Setup User membuat dan mengedit akun, menetapkan kantor, serta menonaktifkan atau mengaktifkan kembali akun tanpa menghapus riwayat laporan. Setup Fasilitas menentukan apakah setiap akun Pengguna dapat membuka Kalkulator, Laporan, atau Respon Nasabah. Akun Pengguna yang memiliki akses Laporan hanya dapat melihat, mengunggah, serta mengunduh laporan kantornya; Admin memiliki akses semua menu dan kantor. Kata sandi disimpan sebagai hash, bukan teks biasa. PHP 8+ dengan ekstensi `pdo_mysql` dan server MySQL diperlukan.
+
+1. Buat database MySQL bernama `bank_saruma`, lalu impor `database/schema.sql`.
+2. Salin `config.example.php` menjadi `config.php`, lalu isi host, nama database, nama pengguna, kata sandi MySQL, dan `feedback_public_url` dengan URL HTTPS yang dapat dibuka dari perangkat nasabah.
+3. Jalankan `composer install` untuk memasang pustaka QR; PHP `ext-zip` atau program `unzip`/7-Zip perlu tersedia.
+4. Jalankan aplikasi melalui server PHP (untuk uji lokal: `php -S 127.0.0.1:8000 router.php`) dan buka `http://127.0.0.1:8000/setup.php`.
+5. Buat akun admin pertama. Kata sandi minimal 8 karakter. Setelah masuk, pilih **Kalkulator Pembiayaan** atau **Laporan** dari menu utama; admin dapat membuat akun lain.
+6. Untuk database lama yang belum memiliki tabel laporan, impor `database/report_uploads.sql`. Jika tabel `report_uploads` sudah ada tetapi belum memiliki kolom kantor, jalankan `database/add_report_office.sql`. Jalankan `database/add_office_access.sql` sekali untuk menambahkan akses kantor akun dan indeks daftar laporan, lalu `database/add_menu_access.sql` sekali untuk menambahkan akses menu. Jalankan `database/add_menrisk_categories.sql` sekali untuk menambah kategori Menrisk serta mengizinkan laporan Menrisk tanpa kantor pada tabel laporan lama. Jalankan `database/add_it_report_category.sql` sekali untuk menambahkan kategori Laporan IT. Untuk database lama, jalankan `database/add_customer_feedback.sql` lalu `database/add_customer_feedback_public_access.sql` masing-masing sekali. Instalasi baru mendapatkan struktur terbaru dari `database/schema.sql`.
+
+Untuk penggunaan tanpa server, buka `index.html` langsung. Salinan offline ini tidak memiliki autentikasi dan hanya cocok untuk penggunaan lokal; jangan publikasikan ke jaringan. Untuk penggunaan web dengan login, gunakan `index.php`; aturan Apache mengalihkan permintaan `index.html` ke beranda yang dilindungi login. PDF laporan disimpan di server dan hanya dapat diunduh setelah login; data formulir dan rekap CKPN dari kalkulator masih tersimpan di browser masing-masing dan belum disinkronkan ke database. Gunakan HTTPS saat memasang aplikasi di jaringan/hosting. Jangan masukkan `config.php` ke repositori publik atau membagikan kredensial database. `.htaccess` memblokir akses langsung ke file konfigurasi dan folder unggahan pada Apache; untuk Nginx, pastikan file konfigurasi dan PDF juga tidak dapat diakses langsung.
+
+
+## Batasan model
+
+Ini adalah alat bantu analisis awal, bukan pernyataan bahwa kalkulasi telah memenuhi seluruh ketentuan PSAK atau ketentuan regulator. Kalkulator margin menggunakan pokok tetap per bulan dan margin menurun berdasarkan outstanding awal periode × tingkat margin tahunan ÷ 12, tanpa biaya transaksi/administrasi; angsuran pertama jatuh tempo satu bulan setelah tanggal mulai. Nilai desimal dihitung penuh dan dibulatkan hanya saat ditampilkan. PSAK 414 mengatur penurunan nilai aset keuangan syariah bagi entitas privat, bukan penentuan harga jual murabahah. Estimasi CKPN tetap memakai rumus ringkas PD/LGD/EAD; pengguna harus memvalidasi penentuan stage, arus kas, agunan/pemulihan, informasi kerugian historis, akad, dan kebijakan akuntansi BPRS terhadap standar resmi dan auditor.
+
+Data rekap disimpan di `localStorage` browser pada perangkat ini saja. Tidak ada server atau sinkronisasi; menghapus data situs/browser dapat menghapus rekap.
