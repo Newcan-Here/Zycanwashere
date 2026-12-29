@@ -28,4 +28,6 @@ Homestead.json
 .env.backup
 .env.production
 .phpactor.json
+config.php
+Backup_*.zip
 auth.json
